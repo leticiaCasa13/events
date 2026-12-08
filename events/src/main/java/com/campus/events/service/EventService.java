@@ -1,39 +1,70 @@
 package com.campus.events.service;
 
 import com.campus.events.dto.EventDto;
+import com.campus.events.enums.EventStatus;
 import com.campus.events.model.Event;
 import com.campus.events.repository.EventRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
+
+
 
 @Service
 public class EventService {
 
-    @Autowired
+    private final EventRepository eventRepository;
 
-    private EventRepository eventRepository;
-
-    /*
-    public List<Event> getAllEvents() {
-
-        List<Event> le = eventRepository.findAll();
-        List<EventDto> ledto = le.stream()
-                .map(Event event -> new EventDto(event.getTitle(), event.getDescription(), event.getLocation(), event.StartDateTime(),
-                        event.EndDateTime(), eventStatus()));
-                .toList();
-
-                return ledto;
-
-
-
-
-
+    public EventService(EventRepository eventRepository) {
+        this.eventRepository = eventRepository;
     }
 
- */
+    public List<EventDto> getAllEvents(EventStatus status) {
+        List<Event> le;
+        if(status == null){
+
+            le = eventRepository.findAll();
+        } else {
+            le = eventRepository.findByStatus(status);
+        }
+
+        return le.stream().map(this::toDto).toList();
+    }
+
+    private EventDto toDto(Event event) {
+        return new EventDto(
+                event.getId(),
+                event.getTitle(),
+                event.getDescription(),
+                event.getLocation(),
+                event.getStartDateTime(),
+                event.getEndDateTime(),
+                event.getStatus());
+    }
 
 
+    //añadir un evento
 
+
+    public EventDto addEvent(EventDto dto){
+
+        Event event = new Event();
+        event.setTitle(dto.title());
+        event.setDescription(dto.description());
+        event.setLocation(dto.location());
+        event.setStartDateTime(dto.startDateTime());
+        event.setEndDateTime(dto.endDateTime());
+        event.setStatus(dto.status());
+
+        Event saved = eventRepository.save(event);
+        return toDto(saved);
+
+    }
 }
+
+
+
+
+/*
+
+ inyección por constructor en vez de @Autowired sobre el campo: erecomendada y  fácil de defender.
+ */
