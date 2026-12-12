@@ -25,8 +25,9 @@ import java.util.List;
         @Column(name = "title", nullable = false, length = 100) // Columna no nul·la
         private String title;
 
-        @Column(name = "description", nullable = false, length = 100) // Columna no nul·la
+        @Column(name = "description", nullable = false, length = 1000) // Columna no nul·la
         private String description;
+
 
         @Column(name = "location", nullable = false, length = 100) // Columna no nul·la
         private String location;

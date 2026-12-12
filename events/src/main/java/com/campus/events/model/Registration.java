@@ -30,7 +30,7 @@ public class Registration {
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "LocalDate", nullable = false, length = 100)
+    @Column(name = "registration_date", nullable = false, length = 100)
     private LocalDate registrationDate;
 
     @Enumerated(EnumType.STRING)
