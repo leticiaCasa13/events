@@ -1,16 +1,18 @@
 package com.campus.events.dto;
 
 import com.campus.events.enums.EventStatus;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
 
 public record EventDto(Long id,
-                       String title,
+                       @NotBlank String title,
                        String description,
-                       String location,
-                       LocalDateTime startDateTime,
-                       LocalDateTime endDateTime,
-                       EventStatus status) {
+                       @NotBlank String location,
+                       @NotNull LocalDateTime startDateTime,
+                       @NotNull LocalDateTime endDateTime,
+                       @NotNull EventStatus status) {
 
 
 

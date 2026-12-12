@@ -2,8 +2,10 @@ package com.campus.events.service;
 
 import com.campus.events.dto.EventDto;
 import com.campus.events.enums.EventStatus;
+import com.campus.events.exception.ResourceNotFoundException;
 import com.campus.events.model.Event;
 import com.campus.events.repository.EventRepository;
+import org.springframework.boot.context.config.ConfigDataResourceNotFoundException;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
@@ -30,6 +32,19 @@ public class EventService {
         return le.stream().map(this::toDto).toList();
     }
 
+
+    //devolver los detalles de un evento
+
+
+    public EventDto getEventById(Long id) {
+
+        Event event = eventRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Evento no encontrado con id " + id));
+
+        return toDto(event);
+
+    }
+
     private EventDto toDto(Event event) {
         return new EventDto(
                 event.getId(),
@@ -42,7 +57,10 @@ public class EventService {
     }
 
 
-    //añadir un evento
+
+
+
+    //añadir un evento (prueba para H2)
 
 
     public EventDto addEvent(EventDto dto){
@@ -59,6 +77,7 @@ public class EventService {
         return toDto(saved);
 
     }
+
 
 
 

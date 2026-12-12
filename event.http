@@ -1,5 +1,5 @@
 ### Crear un evento
-POST http://localhost:8080/api/v1/events
+POST http://localhost:8080/api/v1/events/1
 Content-Type: application/json
 
 
@@ -16,7 +16,7 @@ Content-Type: application/json
 
 
 ### Listar todos los eventos
-GET http://localhost:8080/api/v1/events
+GET http://localhost:8080/api/v1/events/1
 
 ### Filtrar por estado
 GET http://localhost:8080/api/v1/events?status=PLANNED

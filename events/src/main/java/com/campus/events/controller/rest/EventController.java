@@ -2,6 +2,7 @@ package com.campus.events.controller.rest;
 import com.campus.events.dto.EventDto;
 import com.campus.events.enums.EventStatus;
 import com.campus.events.service.EventService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -34,20 +35,16 @@ public class EventController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public EventDto add(@RequestBody EventDto dto) {
+    public EventDto add(@Valid @RequestBody EventDto dto) {
         return eventService.addEvent(dto);
     }
 
 
+
+    @GetMapping("/{id}")
+    public EventDto getById(@PathVariable Long id) {
+        return eventService.getEventById(id);
+    }
 }
 
-/*
 
- public ResponseEntity<List<CustomerDto>> getCustomers(
-            @RequestParam(name = "last_name", required = false) String lastName) {
-        List<CustomerDto> lc;
-        if (lastName == null) lc = customerService.getAllCustomers();
-        else lc = customerService.getCustomersByLastName(lastName);
-        return ResponseEntity.ok(lc);
-    }
- */
