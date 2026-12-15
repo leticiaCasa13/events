@@ -3,7 +3,7 @@ spring:
     name: campus_events
 
   profiles:
-    active: prod
+    active: dev
 
   jpa:
 
